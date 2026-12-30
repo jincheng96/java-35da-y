@@ -46,7 +46,7 @@ INSERT INTO emp VALUES
 我的 SQL / 预测：
 
 ```sql
-
+SELECT deptno, count(*) AS emp_count, sum(sal) AS total_sal, ROUND(avg(sal),2) AS avg_sal, max(sal) AS max_sal, min(sal) AS min_sal from emp GROUP BY deptno ORDER BY DEPTNO ASC
 ```
 
 ### 2. 按职位分组，按平均工资排序
@@ -56,7 +56,7 @@ INSERT INTO emp VALUES
 我的 SQL / 预测：
 
 ```sql
-
+SELECT job, count(*) AS emp_count, ROUND(avg(sal),2) AS avg_sal  FROM emp GROUP BY job ORDER BY avg_sal DESC
 ```
 
 ### 3. where 先过滤，再分组
@@ -66,7 +66,7 @@ INSERT INTO emp VALUES
 我的 SQL / 预测：
 
 ```sql
-
+SELECT deptno, count(*) AS emp_count,ROUND(avg(sal),2) AS avg_sal  FROM emp WHERE sal>=4000 GROUP BY DEPTNO ORDER BY DEPTNO
 ```
 
 ## 中级（3 道）
@@ -78,7 +78,7 @@ INSERT INTO emp VALUES
 我的 SQL / 预测：
 
 ```sql
-
+SELECT deptno, count(*) AS emp_count,sum(sal) AS total_sal FROM emp GROUP BY DEPTNO HAVING emp_count>=4 ORDER BY emp_count desc 
 ```
 
 ### 5. count(*) 与 count(comm) 在分组里的差别
@@ -89,7 +89,9 @@ INSERT INTO emp VALUES
 我的 SQL / 预测：
 
 ```sql
+SELECT DEPTNO , count(*) AS emp_count, count(comm) as comm_count, sum(comm) as total_comm FROM emp GROUP BY DEPTNO
 
+SELECT DEPTNO , count(*) AS emp_count, count(comm) as comm_count, sum(comm) as total_comm FROM emp GROUP BY DEPTNO HAVING count(comm)>=2
 ```
 
 ### 6. 多列分组
@@ -99,7 +101,9 @@ INSERT INTO emp VALUES
 我的 SQL / 预测：
 
 ```sql
+SELECT deptno, job, count(*) AS emp_count, ROUND(avg(sal),2) FROM emp GROUP BY deptno, job HAVING count(*)>=2 ORDER BY deptno asc
 
+SELECT deptno, job, count(*) AS emp_count, ROUND(avg(sal),2) FROM emp GROUP BY job, deptno HAVING count(*)>=2 ORDER BY deptno asc
 ```
 
 ## 高级（3 道）
