@@ -75,6 +75,7 @@ INSERT INTO salgrade VALUES
 我的 SQL / 预测：
 
 ```sql
+SELECT ename,sal, dname, loc FROM emp e JOIN dept d ON e.deptno = d.deptno ORDER BY e.deptno, e.sal desc
 
 ```
 
@@ -93,7 +94,9 @@ JOIN dept d ON e.deptno = d.deptno;
 我的 SQL / 预测：
 
 ```sql
-
+SELECT ename, d.deptno, dname
+FROM emp e
+JOIN dept d ON e.deptno = d.deptno;
 ```
 
 ### 3. 连接后再过滤：市场部员工名单
@@ -103,6 +106,7 @@ JOIN dept d ON e.deptno = d.deptno;
 我的 SQL / 预测：
 
 ```sql
+
 
 ```
 
